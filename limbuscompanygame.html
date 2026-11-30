@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Limbus Company - Extraction</title>
+    <link rel="stylesheet" href="limbusstyle.css">
+</head>
+<body>
+
+    <div class="game">
+
+        <h1>LIMBUS COMPANY</h1>
+        <h2>IDENTITY EXTRACTION</h2>
+
+        <div class="player">
+            <p id="playerName">PLAYER</p>
+            <p id="attempt">ATTEMPT 1 / 3</p>
+        </div>
+
+        <button id="generate">EXTRACT</button>
+
+        <div class="slot">
+
+            <div class="column">
+                <div class="cell">?</div>
+                <div class="cell">?</div>
+                <div class="cell">?</div>
+            </div>
+
+            <div class="column">
+                <div class="cell">?</div>
+                <div class="cell">?</div>
+                <div class="cell">?</div>
+            </div>
+
+            <div class="column">
+                <div class="cell">?</div>
+                <div class="cell">?</div>
+                <div class="cell">?</div>
+            </div>
+
+        </div>
+
+        <p id="result">AWAITING EXTRACTION...</p>
+
+    </div>
+
+    <script>
+
+        // Ввод имени игрока
+        let player = prompt("Enter your name:");
+
+        while (player !== null && player.trim() === "") {
+            player = prompt("Name cannot be empty. Enter your name:");
+        }
+
+        if (player === null) {
+            player = "UNKNOWN";
+        }
+
+        // Вывод имени игрока
+        const playerName = document.querySelector("#playerName");
+        playerName.textContent = player;
+
+        // Массив персонажей
+        const identities = [
+            { name: "Ishmael", image: "ishmael.jpg" },
+            { name: "Gregor", image: "gregor.jpg" },
+            { name: "Ryoshu", image: "ryoshu.jpg" },
+            { name: "Don Quixote", image: "don.jpg" },
+			{ name: "Rodya", image: "rodya.jpg" }
+        ];
+
+        // Получение элементов страницы
+        const button = document.querySelector("#generate");
+        const columns = document.querySelector(".slot").children;
+        const attemptText = document.querySelector("#attempt");
+        const result = document.querySelector("#result");
+
+        // Счётчик попыток
+        let attempts = 0;
+        let gameOver = false;
+
+        // Функция генерации персонажей
+        const generate = () => {
+
+            if (gameOver) {
+                return;
+            }
+
+            attempts++;
+
+            // Обновление счётчика попыток
+            attemptText.textContent = "ATTEMPT " + attempts + " / 3";
+
+            result.textContent = "AWAITING EXTRACTION...";
+
+            // Генерация персонажей в каждом столбце
+            for (let i = 0; i < columns.length; i++) {
+
+                let randomIdentities = [...identities].sort(
+                    () => Math.random() - 0.5
+                );
+
+                let selected = randomIdentities.slice(0, 3);
+
+                // Заполнение ячеек картинками
+                for (let j = 0; j < columns[i].children.length; j++) {
+
+                    columns[i].children[j].innerHTML =
+                        '<img src="' + selected[j].image +
+                        '" alt="' + selected[j].name + '">';
+
+                    columns[i].children[j].dataset.name =
+                        selected[j].name;
+
+                    // Удаление предыдущего выделения
+                    columns[i].children[j].classList.remove("winner");
+                }
+            }
+
+            // Проверка одинаковых персонажей в горизонтальных рядах
+            let win = false;
+
+            for (let i = 0; i < 3; i++) {
+
+                let first = columns[0].children[i].dataset.name;
+                let second = columns[1].children[i].dataset.name;
+                let third = columns[2].children[i].dataset.name;
+
+                if (first === second && second === third) {
+
+                    win = true;
+
+                    // Выделение выигрышного ряда
+                    for (let j = 0; j < 3; j++) {
+                        columns[j].children[i].classList.add("winner");
+                    }
+
+                    break;
+                }
+            }
+
+            // Проверка результата игры
+            if (win) {
+
+                result.textContent = "IDENTITY ACQUIRED! YOU WIN!";
+                gameOver = true;
+                button.disabled = true;
+
+            } else if (attempts === 3) {
+
+                result.textContent = "EXTRACTION FAILED!";
+                gameOver = true;
+                button.disabled = true;
+
+            } else {
+
+                result.textContent = "NO MATCH. TRY AGAIN.";
+            }
+        };
+
+        // Обработчик нажатия кнопки
+        button.addEventListener("click", () => {
+            generate();
+        });
+
+    </script>
+
+</body>
+</html>

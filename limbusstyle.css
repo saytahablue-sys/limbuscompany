@@ -1,0 +1,159 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    background:
+        linear-gradient(
+            rgba(15, 10, 8, 0.78),
+            rgba(15, 10, 8, 0.88)
+        ),
+        url("background.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    color: #f5c542;
+    font-family: Georgia, serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.game {
+    width: 90%;
+    max-width: 600px;
+    padding: 30px;
+    text-align: center;
+
+    background: rgba(41, 32, 25, 0.94);
+    border: 3px solid #b52b1e;
+    box-shadow: 0 0 25px #a52a18;
+}
+
+h1 {
+    color: #e5ae27;
+    font-size: 36px;
+    letter-spacing: 4px;
+}
+
+h2 {
+    color: #d84327;
+    margin: 10px 0 25px;
+    letter-spacing: 3px;
+}
+
+.player {
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+#attempt {
+    color: #d84327;
+    margin-top: 10px;
+}
+
+button {
+    padding: 15px 45px;
+    margin-bottom: 25px;
+
+    background: #d52d20;
+    color: #ffdf76;
+    border: 2px solid #f0bd38;
+
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #f0bd38;
+    color: #781c14;
+}
+
+button:disabled {
+    background: #55443a;
+    color: #999;
+    cursor: not-allowed;
+}
+
+.slot {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px;
+
+    background: #100d0b;
+    border: 3px solid #d43a25;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+}
+
+.cell {
+    height: 125px;
+
+    background: #49382c;
+    border: 2px solid #e3ad36;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+    padding: 0;
+}
+
+.cell img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.winner {
+    border: 3px solid #fff06a;
+    box-shadow: 0 0 15px #e6b52d;
+}
+
+#result {
+    margin-top: 25px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #e5ae27;
+}
+
+@media (max-width: 500px) {
+
+    .game {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    h2 {
+        font-size: 17px;
+    }
+
+    .cell {
+        height: 95px;
+    }
+
+    button {
+        padding: 12px 30px;
+    }
+}
+
